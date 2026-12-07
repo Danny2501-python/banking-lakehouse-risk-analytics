@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="banking-cover.svg" width="100%" alt="Banking Lakehouse portfolio cover showing S3, Glue, Athena, QuickSight and SageMaker">
+</p>
+
+<p align="center">
+  <a href="banking-cover.svg">Open animated cover</a> ·
+  <a href="architecture-3d.html">Explore the 3D architecture</a> ·
+  <a href="REBUILD.md">Rebuild guide</a>
+</p>
+
 # Banking Lakehouse, Risk Analytics & AI Platform
 
 Hồ sơ triển khai lab và kịch bản trình diễn. Dữ liệu Bronze của lab và kết quả dự báo trong hồ sơ có nguồn gốc mô phỏng.

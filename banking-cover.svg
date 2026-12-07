@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Banking Lakehouse — Risk Analytics and AI</title>
+  <desc id="desc">A synthetic-data portfolio project. Amazon S3 ingests data, AWS Glue and Athena transform and query it, and QuickSight and SageMaker serve analytics and forecasts.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f9fcfc"/><stop offset="1" stop-color="#e4edf9"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#a7eae3" stop-opacity=".65"/><stop offset="1" stop-color="#a7eae3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="teal" x2="1" y2="1">
+      <stop stop-color="#26c7b4"/><stop offset="1" stop-color="#096965"/>
+    </linearGradient>
+    <pattern id="grid" width="41" height="41" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .29 -1 .29 0 0)">
+      <path d="M0 41V0H41" fill="none" stroke="#9bb3d1" stroke-opacity=".28"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="430" rx="28"/></clipPath>
+    <g id="plinth">
+      <ellipse cx="0" cy="154" rx="99" ry="27" fill="#173850" opacity=".08"/>
+      <path d="M-94 130 0 157 94 130V147L0 175-94 147Z" fill="#9eb6d1"/>
+      <path d="M-94 130 0 157V175L-94 147Z" fill="#bfd2e9"/>
+      <path d="M-94 130 0 104 94 130 0 157Z" fill="#f4faff" stroke="white" stroke-width="2"/>
+      <path d="M-75 129 0 108 75 129 0 150Z" fill="#dae8f7"/>
+    </g>
+    <g id="tile">
+      <rect x="-54" y="1" width="108" height="108" rx="21" fill="#729bb9"/>
+      <rect x="-58" y="-7" width="108" height="108" rx="21" fill="url(#teal)" stroke="white" stroke-width="2"/>
+    </g>
+    <style>
+      text{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+      .label{font-size:14px;font-weight:750;letter-spacing:1px;fill:#263d56}
+      .route{stroke-dasharray:6 10;animation:flow 2.4s linear infinite}
+      @keyframes flow{to{stroke-dashoffset:-32}}
+      @media(prefers-reduced-motion:reduce){.route{animation:none}}
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="430" fill="url(#background)"/>
+    <ellipse cx="858" cy="215" rx="360" ry="220" fill="url(#glow)"/>
+    <path d="M560 136 1200 53V430H489Z" fill="url(#grid)"/>
+    <g transform="translate(48 47)">
+      <text class="label" fill="#126966">AWS DATA ENGINEERING PORTFOLIO</text>
+      <text y="78" font-size="55" font-weight="800" fill="#102139">Banking</text>
+      <text y="139" font-size="55" font-weight="800" fill="#102139">Lakehouse</text>
+      <text y="186" font-size="26" font-weight="650" fill="#08736c">Risk Analytics &amp; AI</text>
+      <path d="M0 214H398" stroke="#a9c1d6"/>
+      <text y="248" font-size="18" fill="#334f68">Bronze → Silver → Gold</text>
+      <text y="278" font-size="18" fill="#334f68">Portfolio KPIs and 7-day cash flow forecasts</text>
+      <text y="323" font-size="15" font-weight="650" fill="#126966">Synthetic banking data</text>
+    </g>
+    <path d="M642 266 810 207 1029 271" fill="none" stroke="#b5cfdb" stroke-width="14" stroke-linecap="round"/>
+    <path class="route" d="M642 266 810 207 1029 271" fill="none" stroke="#087f82" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(612 151)">
+      <use href="#plinth"/>
+      <g transform="skewY(-13)"><use href="#tile"/>
+        <g fill="none" stroke="#fff" stroke-width="4">
+          <ellipse cx="-4" cy="28" rx="25" ry="10"/>
+          <path d="M-29 28v34c0 13 50 13 50 0V28M-29 45c0 13 50 13 50 0"/>
+        </g>
+      </g>
+      <rect x="-83" y="177" width="166" height="31" rx="15" fill="white" stroke="#c9daea"/>
+      <text class="label" text-anchor="middle" y="198">S3 · INGEST</text>
+    </g>
+    <g transform="translate(822 91)">
+      <use href="#plinth"/>
+      <g transform="skewY(-13)"><use href="#tile"/>
+        <path d="m-32 38 28-15 28 15L-4 53Zm0 15 28 15 28-15m-56 15 28 15 28-15" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+      <rect x="-111" y="177" width="222" height="31" rx="15" fill="white" stroke="#c9daea"/>
+      <text class="label" text-anchor="middle" y="198">GLUE + ATHENA</text>
+    </g>
+    <g transform="translate(1058 155)">
+      <use href="#plinth"/>
+      <g transform="skewY(-13)">
+        <rect x="-69" y="-7" width="137" height="108" rx="9" fill="#a1b8d4"/>
+        <rect x="-75" y="-13" width="137" height="108" rx="9" fill="#f7fbff" stroke="#9eb7d5" stroke-width="2"/>
+        <path d="M-57 74H45M-57 52H45M-57 30H45" stroke="#cad9e9" fill="none"/>
+        <path d="M-50 73V58h13v15m10 0V47h13v26m10 0V51H9v22m10 0V31h13v42" fill="#32b5a8"/>
+        <path d="m-52 57 23-19 23 4 25-21 22-7" stroke="#16669c" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <rect x="-121" y="177" width="242" height="31" rx="15" fill="white" stroke="#c9daea"/>
+      <text class="label" text-anchor="middle" y="198">QUICKSIGHT + SAGEMAKER</text>
+    </g>
+  </g>
+</svg>
