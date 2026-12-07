@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking Lakehouse Architecture</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#071522;color:#eff7ff}
+body{max-width:1100px;margin:auto;padding:5vw}
+h1{font-size:clamp(2rem,5vw,4rem);margin:0 0 28px}
+.scene{perspective:1000px;overflow:hidden;padding:28px 12px 44px}
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:rotateX(12deg) rotateY(-8deg);transform-style:preserve-3d}
+button{font:inherit;text-align:left;color:#eff7ff;background:#10283a;border:1px solid #3d718b;border-radius:12px;padding:24px;min-height:100px;box-shadow:0 12px 0 #07111b;cursor:pointer}
+button[aria-pressed=true]{transform:translateZ(24px);border-color:#70eac8;background:#173f4a}
+button:focus-visible{outline:3px solid #70eac8}
+small{display:block;color:#b8d1df;margin-top:9px}
+article{border-top:1px solid #3d718b;padding:18px 0;min-height:130px}
+@media(max-width:600px){.pipeline{grid-template-columns:1fr 1fr;transform:none}button{padding:13px}}
+</style>
+<main>
+<h1>Banking Lakehouse Architecture</h1>
+<div class="scene"><nav class="pipeline" aria-label="Pipeline stages"></nav></div>
+<article aria-live="polite"><h2 id="stage"></h2><p id="detail"></p></article>
+</main>
+<script>
+const stages = [
+ ["Bronze","Amazon S3","Source CSVs. Loan balances and loan attributes feed the snapshot pipeline."],
+ ["Silver","AWS Glue","Validate loan keys, normalize balances and dates, and record quality exceptions."],
+ ["Gold","Six marts","Aggregate lending, credit risk, branches, segments, concentration and quality."],
+ ["Athena","SQL serving","Query Glue catalog tables and reconcile measures at snapshot and currency grain."],
+ ["QuickSight","Risk analytics","Import marts into SPICE and display portfolio KPIs and forecast results."],
+ ["SageMaker","Simulated forecast","Evaluate seven-day forecasts against a last-week baseline, then write predictions and errors to S3."]
+];
+const nav = document.querySelector("nav"), heading = document.querySelector("#stage"), detail = document.querySelector("#detail");
+const buttons = stages.map(([name, service, description]) => {
+ const button = document.createElement("button");
+ button.textContent = name;
+ const label = document.createElement("small");
+ label.textContent = service;
+ button.append(label);
+ button.addEventListener("click", () => {
+  for (const item of nav.children) item.setAttribute("aria-pressed", String(item === button));
+  heading.textContent = name;
+  detail.textContent = description;
+ });
+ nav.append(button);
+ return button;
+});
+buttons[0].click();
+</script>
+</html>
