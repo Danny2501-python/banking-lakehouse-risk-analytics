@@ -12,3 +12,13 @@
 - Interest collected: VND 2,419,518,011. MAE down 10.4%, RMSE down 14.1%.
 
 The QuickSight forecast charts show the reference series. The isolated run's identical forecast and metrics artifacts were checked against that reference. The isolated Glue run did not produce Gold data for Athena or a fresh QuickSight ingestion.
+
+## Glue rerun and QuickSight lineage
+
+The rerun used the corrected script from `main` and a 15-minute timeout. It passed the Bronze key validation, then failed after 68 seconds when the Glue Data Catalog client tried to read the `default` database. The catalog returned no tables in the isolated Gold database after the run. Athena therefore had no rebuilt Gold tables to reconcile.
+
+The Glue execution role needs `glue:GetDatabase` for `arn:aws:glue:<region>:<account>:database/default` and the corresponding catalog ancestor, in addition to its existing test Silver and Gold grants. This is a metadata read. It does not require writes to `default` or access to its tables. Check this permission before submitting another run.
+
+The existing Executive Overview visual uses `SUM(total_customers)` from the SPICE dataset backed by `banking_gold.mart_lending_portfolio_daily` through Banking Athena Cross Account. QuickSight shows 434 from that mart. The rebuild counts distinct `CID` at snapshot and currency grain, yielding 500 on the local Bronze fixture. The same fixture has 434 distinct `ACN` values. The observed QuickSight definition establishes where the displayed value comes from. It does not establish how the upstream mart computed it. The test caller could not assume the cross-account source role, so the source mart's transformation remains unverified.
+
+After a successful rebuild, run [the Athena validation queries](validate_gold.sql) with the deployed database names. The Data Quality mart may have zero rows when there are no exceptions.
