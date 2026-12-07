@@ -20,9 +20,9 @@ for source in ("prf_ln", "stg_loan_attributes"):
     frame = spark.read.option("header", True).option("mode", "FAILFAST").csv(path)
     if frame.where("ACN is null OR CID is null").limit(1).count():
         raise ValueError(f"Missing loan/customer key in {source}")
-    keys = ["ACN"] if source == "prf_ln" else ["ACN", "CID"]
-    if frame.groupBy(*keys).count().where("count > 1").limit(1).count():
-        raise ValueError(f"Duplicate source key in {source}")
+    # The SQL join uses the account/customer pair. ACN can recur across customers.
+    if frame.groupBy("ACN", "CID").count().where("count > 1").limit(1).count():
+        raise ValueError(f"Duplicate (ACN, CID) source key in {source}")
     frame.createOrReplaceTempView(source)
 
 sql_uri = urlsplit(args["SQL_URI"])
