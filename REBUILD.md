@@ -29,3 +29,14 @@ for the existing QuickSight analysis.
    benchmark files to QuickSight using the SPICE field mapping documented there.
 
 Open architecture-3d.html locally to explore the six pipeline stages.
+
+## Deployment helpers
+
+The `deploy/` scripts default to validation mode. With an authenticated AWS
+session and boto3 installed, use `--execute` to submit a new SageMaker job or
+create a new QuickSight analysis. The QuickSight config JSON supplies account,
+region, template_id, optionally template_account, analysis_id, name, datasets
+(a map from template placeholders to dataset IDs), and permissions (the
+QuickSight API ResourcePermission array). Create the datasets and grant
+template access before running the helper. The helper checks schemas and
+creates an analysis whose ID is new. An existing analysis stays separate.
