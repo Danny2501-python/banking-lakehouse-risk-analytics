@@ -22,3 +22,11 @@ The Glue execution role needs `glue:GetDatabase` for `arn:aws:glue:<region>:<acc
 The existing Executive Overview visual uses `SUM(total_customers)` from the SPICE dataset backed by `banking_gold.mart_lending_portfolio_daily` through Banking Athena Cross Account. QuickSight shows 434 from that mart. The rebuild counts distinct `CID` at snapshot and currency grain, yielding 500 on the local Bronze fixture. The same fixture has 434 distinct `ACN` values. The observed QuickSight definition establishes where the displayed value comes from. It does not establish how the upstream mart computed it. The test caller could not assume the cross-account source role, so the source mart's transformation remains unverified.
 
 After a successful rebuild, run [the Athena validation queries](validate_gold.sql) with the deployed database names. The Data Quality mart may have zero rows when there are no exceptions.
+
+## Rerun with default database metadata access
+
+A separate inline policy on the Stockholm test Glue role granted only `glue:GetDatabase` for the region's `database/default` resource. The single authorized rerun had a 15-minute timeout and failed after 67 seconds, this time on `glue:CreateDatabase` against the catalog during Spark catalog initialization. No catalog write permission was added. This points to checking whether the account's `default` database exists and having it provisioned through the administrator's normal process if absent. The six-mart Athena reconciliation remains pending.
+
+## Executive Overview layout
+
+The eight KPIs are now in two equal-width rows. Portfolio size leads with Total Outstanding Balance, Total Loans, Total Customers, and Average Outstanding Per Loan. Credit risk follows with Overdue Loans, Overdue Loan Rate, Overdue Outstanding Balance, and Portfolio at Risk 30+ Days. The past-due charts and band table sit directly below, then the branch and segment charts. The saved layout was verified in Safari with VND selected. The displayed customer KPI remained 434 from the existing SPICE-backed mart.
